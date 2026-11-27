@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocal Trainer · Instructions</title>
+<meta name="description" content="How the six-setting SOVT vocal trainer works, how to use it, and seven exercises for an easier voice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1b19; --ink-2: #4b4945; --ink-3: #8a8780;
+  --line: #dcd9d3; --wash: #f4f2ee; --paper: #ffffff;
+  --accent: #b2562f; --accent-wash: #f7e9e1;
+  --f-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-text: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.paged):not([data-theme="light"]) {
+    --ink: #edebe7; --ink-2: #c4c1bb; --ink-3: #8f8c86;
+    --line: #3a3835; --wash: #232220; --paper: #171615;
+    --accent: #dc8a63; --accent-wash: #3a2820;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- base (web) ---------- */
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.55 var(--f-text);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 36rem; margin: 0 auto; padding: 0 16px 4rem; }
+.page { padding: 3.2rem 0 2.4rem; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+.page:last-child { border-bottom: 0; }
+.page > * { flex-shrink: 0; }
+.folio { display: none; }
+
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; letter-spacing: -0.01em; margin: 0; color: var(--ink); }
+h1 { font-size: 3rem; line-height: 1.02; font-variation-settings: "opsz" 144; }
+h2 { font-size: 1.85rem; line-height: 1.1; font-variation-settings: "opsz" 72; margin-bottom: .8rem; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1rem 0 .25rem; }
+p { margin: 0 0 .7em; }
+b, strong { font-weight: 600; }
+.kicker {
+  display: block; font: 600 .68rem/1.2 var(--f-text); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .45rem;
+}
+.lead { font-size: 1.12rem; line-height: 1.45; color: var(--ink); }
+.muted { color: var(--ink-2); }
+.small { font-size: .82rem; line-height: 1.45; color: var(--ink-2); }
+.push { margin-top: auto !important; }
+ul, ol { margin: 0 0 .7em; padding-left: 1.15em; }
+li { margin: .18em 0; }
+li::marker { color: var(--ink-3); }
+
+/* figures */
+figure { margin: .6rem 0 1rem; }
+svg.fig { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--f-text); fill: var(--ink-2); }
+svg .t-strong { fill: var(--ink); font-weight: 600; }
+svg .t-accent { fill: var(--accent); font-weight: 600; }
+svg .ink { stroke: var(--ink); fill: none; }
+svg .ink-2 { stroke: var(--ink-2); fill: none; }
+svg .ink-3 { stroke: var(--ink-3); fill: none; }
+svg .hair { stroke: var(--ink-3); fill: none; stroke-width: .18; }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .acc-fill { fill: var(--accent); stroke: none; }
+svg .ink-fill { fill: var(--ink); stroke: none; }
+svg .ink2-fill { fill: var(--ink-2); stroke: none; }
+svg .p1 { fill: var(--wash); stroke: var(--ink); }
+svg .p2 { fill: var(--paper); stroke: var(--ink); }
+svg .p3 { fill: var(--line); stroke: var(--ink); }
+
+/* cover */
+.cover { padding-top: 4rem; }
+.cover .sub { font-family: var(--f-display); font-size: 1.2rem; line-height: 1.35; color: var(--ink-2); margin: .9rem 0 0; font-variation-settings: "opsz" 24; }
+.cover .photo { margin-top: 1.6rem; }
+.cover .foot { display: flex; justify-content: space-between; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+
+/* contents */
+.toc { list-style: none; padding: 0; margin: .4rem 0 0; }
+.toc li { display: flex; align-items: baseline; gap: .5em; margin: 0; padding: .32em 0; border-top: 1px solid var(--line); }
+.toc li:last-child { border-bottom: 1px solid var(--line); }
+.toc a { color: inherit; text-decoration: none; flex: 1; }
+.toc .n { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* steps with numbers */
+.steps { list-style: none; padding: 0; counter-reset: st; }
+.steps > li { counter-increment: st; position: relative; padding-left: 1.75em; margin: .45em 0; }
+.steps > li::before {
+  content: counter(st); position: absolute; left: 0; top: .05em;
+  width: 1.25em; height: 1.25em; border-radius: 50%; border: 1px solid var(--ink);
+  font: 600 .72em/1.25em var(--f-text); text-align: center; color: var(--ink);
+  box-sizing: content-box;
+}
+
+/* three-step strip */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: .4rem 0 .9rem; }
+.trio > div { text-align: center; }
+.trio svg { width: 72%; margin: 0 auto .3rem; display: block; }
+.trio b { display: block; font-family: var(--f-display); font-size: 1.02rem; font-weight: 500; }
+.trio span { display: block; font-size: .78rem; line-height: 1.35; color: var(--ink-2); }
+
+/* callouts */
+.note { border-left: 2px solid var(--accent); padding: .1em 0 .1em .8em; margin: .8rem 0; font-size: .9rem; color: var(--ink-2); }
+.note b { color: var(--ink); }
+
+/* exercises */
+.ex-head { display: flex; gap: .8rem; align-items: flex-start; }
+.ex-no { font-family: var(--f-display); font-size: 3.1rem; line-height: .85; color: var(--accent); font-variation-settings: "opsz" 144; font-weight: 400; }
+.ex-head h2 { margin-bottom: .2rem; }
+.meta { display: flex; gap: 1.4rem; margin: .7rem 0 .2rem; padding: .45rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .82rem; }
+.meta dt { color: var(--ink-3); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.meta dd { margin: 0; font-weight: 600; }
+.contour { margin: .5rem 0 .5rem; }
+.feel { font-size: .9rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: .55rem; margin-top: .6rem; }
+.feel b { color: var(--accent); }
+.tip { font-size: .9rem; color: var(--ink-2); margin-top: .5rem; }
+.tip b { color: var(--ink); }
+
+/* routine table */
+table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .4rem 0 .8rem; }
+td, th { text-align: left; padding: .38em .3em .38em 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+tr:last-child td { border-bottom: 1px solid var(--line); }
+th { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; border-top: 0; }
+td.n { font-variant-numeric: tabular-nums; color: var(--ink-3); width: 2.6em; }
+td.s { font-weight: 600; width: 3.4em; }
+.dots { color: var(--ink); letter-spacing: .08em; font-size: .78em; white-space: nowrap; }
+
+/* back cover */
+.back .mark { font-family: var(--f-display); font-size: 1.3rem; }
+
+/* ---------- A6 booklet (print) ---------- */
+@page { size: 105mm 148mm; margin: 0; }
+html.paged { font-size: 8.7pt; background: #fff; }
+html.paged body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; line-height: 1.42; }
+html.paged main { max-width: none; padding: 0; margin: 0; counter-reset: pg; }
+html.paged .page {
+  width: 105mm; height: 148mm; box-sizing: border-box; padding: 9.5mm 9mm 12mm;
+  border: 0; overflow: hidden; position: relative; break-after: page; page-break-after: always;
+  counter-increment: pg;
+}
+html.paged .page:last-child { break-after: auto; page-break-after: auto; }
+html.paged .folio {
+  display: block; position: absolute; bottom: 6.5mm; font-size: .72rem; color: var(--ink-3);
+  font-variant-numeric: tabular-nums; letter-spacing: .06em;
+}
+html.paged .folio::after { content: counter(pg); }
+html.paged .page:nth-child(odd) .folio { right: 9mm; }
+html.paged .page:nth-child(even) .folio { left: 9mm; }
+html.paged .page.cover .folio, html.paged .page.back .folio { display: none; }
+html.paged h1 { font-size: 2.85rem; }
+html.paged h2 { font-size: 1.75rem; margin-bottom: .55rem; }
+html.paged .cover { padding-top: 12mm; }
+html.paged .cover .photo { margin-top: 1.2rem; }
+html.paged figure, html.paged .photo { margin: .35rem 0 .6rem; }
+html.paged .lead { font-size: 1.08rem; }
+html.paged .toc a::after { content: none; }
+.cover .foot.push { margin-top: 2.6rem !important; }   /* the photo sat here */
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1 · cover -->
+<section class="page cover" id="top">
+  <span class="kicker">A gift for your voice</span>
+  <h1>The Vocal<br>Trainer</h1>
+  <p class="sub">Six settings of gentle resistance, for an easier, freer voice.</p>
+  <div class="foot push"><span>Instructions</span><span>&amp; exercises</span></div>
+</section>
+
+<!-- 2 · welcome -->
+<section class="page" id="welcome">
+  <span class="kicker">Hello</span>
+  <h2>Made for you, layer by layer</h2>
+  <p class="lead">This little trainer makes singing and speaking a bit harder in exactly the right place, at the lips, so that your voice becomes easier everywhere else.</p>
+  <p>Hum or sing through it for five minutes before you sing, or after a long day of talking. It is the same idea as singing through a straw, which voice teachers and therapists have used for years, but with six fixed settings in one small object you can wear on a cord.</p>
+  <ol class="toc push">
+    <li><a href="#parts">The parts</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#settings">The six settings</a></li>
+    <li><a href="#change">Changing the setting</a></li>
+    <li><a href="#ex1">Seven exercises</a></li>
+    <li><a href="#routine">A five-minute routine</a></li>
+    <li><a href="#care">Care &amp; good to know</a></li>
+  </ol>
+</section>
+
+<!-- 3 · parts -->
+<section class="page" id="parts">
+  <span class="kicker">What you are holding</span>
+  <h2>The parts</h2>
+  <figure><!--fig:trainer--><svg class="fig" viewBox="0 0 87 89.18" role="img" aria-label="Side view of the trainer with its parts labelled" xmlns="http://www.w3.org/2000/svg"><polygon class="p1" stroke-width="0.3" stroke-linejoin="round" points="49.2,85.19 50.15,60.49 58.7,51.94 58.7,44.82 28.3,44.82 28.3,51.94 36.85,60.49 37.8,85.19"/><polygon class="p2" stroke-width="0.3" stroke-linejoin="round" points="55.75,44.82 58.7,41.87 58.7,30.57 22.6,30.57 22.6,35.22 28.3,40.92 28.3,41.87 31.25,44.82"/><circle class="p1" stroke-width="0.3" stroke-linejoin="round" cx="26.21" cy="34.37" r="2.14"/><rect class="acc-fill" x="57.4" y="31.04" width="1.3" height="8.36" rx="0.4"/><polygon class="p3" stroke-width="0.3" stroke-linejoin="round" points="56.8,30.57 58.7,28.67 58.7,25.82 28.3,25.82 28.3,28.67 30.2,30.57"/><line class="ink-2" stroke-width="0.2" x1="47.43" y1="28.29" x2="47.43" y2="26.2"/><line class="ink-2" stroke-width="0.2" x1="54.25" y1="28.29" x2="54.25" y2="26.2"/><line class="ink-2" stroke-width="0.2" x1="58.18" y1="28.29" x2="58.18" y2="26.2"/><line class="ink-2" stroke-width="0.2" x1="28.82" y1="28.29" x2="28.82" y2="26.2"/><line class="ink-2" stroke-width="0.2" x1="32.75" y1="28.29" x2="32.75" y2="26.2"/><line class="ink-2" stroke-width="0.2" x1="39.57" y1="28.29" x2="39.57" y2="26.2"/><path class="ink-fill" d="M29.79,25.82 a0.6,0.5 0 0 1 1.2,0 z"/><path class="ink-fill" d="M56.01,25.82 a0.6,0.5 0 0 1 1.2,0 z"/><polygon class="p1" stroke-width="0.3" stroke-linejoin="round" points="50.15,25.82 50.15,12.52 49.58,11.95 37.42,11.95 36.85,12.52 36.85,25.82"/><line class="ink-3" stroke-width="0.18" x1="44.65" y1="24.87" x2="44.65" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="46.83" y1="24.87" x2="46.83" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="48.59" y1="24.87" x2="48.59" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="49.75" y1="24.87" x2="49.75" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="37.25" y1="24.87" x2="37.25" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="38.41" y1="24.87" x2="38.41" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="40.17" y1="24.87" x2="40.17" y2="12.99"/><line class="ink-3" stroke-width="0.18" x1="42.35" y1="24.87" x2="42.35" y2="12.99"/><path class="acc" stroke-width="0.35" stroke-linecap="round" d="M52.46,24.77 c-1.26,-2 0.9,-4 0,-7"/><path class="acc" stroke-width="0.35" stroke-linecap="round" d="M53.54,24.77 c1.26,-2 -0.9,-4 0,-7"/><polygon class="acc-fill" points="53.54,17.17 54.15,18.32 52.93,18.32"/><polygon class="acc-fill" points="52.46,17.17 53.07,18.32 51.85,18.32"/><path class="acc" stroke-width="0.35" stroke-linecap="round" d="M43.5,88.61 L43.5,81.39"/><polygon class="acc-fill" points="43.5,80.99 44.11,82.14 42.89,82.14"/><polyline class="hair" points="22.6,34.37 16,34.37"/><text class="t-strong" x="15" y="35.27" font-size="2.6" text-anchor="end">Lanyard eye</text><text x="15" y="38.37" font-size="2.15" text-anchor="end">for the cord</text><polyline class="hair" points="30.2,43.39 28.7,45.29 16,45.29"/><text class="t-strong" x="15" y="46.19" font-size="2.6" text-anchor="end">Head</text><text x="15" y="49.29" font-size="2.15" text-anchor="end">screws into the</text><text x="15" y="52.09" font-size="2.15" text-anchor="end">mouthpiece</text><polyline class="hair" points="37.23,71.89 16,71.89"/><text class="t-strong" x="15" y="72.8" font-size="2.6" text-anchor="end">Mouthpiece</text><text x="15" y="75.89" font-size="2.15" text-anchor="end">seal your lips</text><text x="15" y="78.69" font-size="2.15" text-anchor="end">round it</text><polyline class="hair" points="36.85,17.74 16,17.74"/><text class="t-strong" x="15" y="18.64" font-size="2.6" text-anchor="end">Knob</text><text x="15" y="21.74" font-size="2.15" text-anchor="end">clamps the dial</text><polyline class="hair" points="58.7,27.24 60.2,25.72 65.5,25.72"/><text class="t-strong" x="66.5" y="26.62" font-size="2.6" text-anchor="start">Dial</text><text x="66.5" y="29.72" font-size="2.15" text-anchor="start">dots on top</text><text x="66.5" y="32.52" font-size="2.15" text-anchor="start">= the setting</text><polyline class="hair" points="58.7,35.32 60.2,36.17 65.5,36.17"/><text class="t-accent" x="66.5" y="37.07" font-size="2.6" text-anchor="start">Rubber inlay</text><text x="66.5" y="40.17" font-size="2.15" text-anchor="start">the pointer: the</text><text x="66.5" y="42.97" font-size="2.15" text-anchor="start">air leaves above it</text><text class="t-accent" x="55" y="17.77" font-size="2.3">air out</text><text class="t-accent" x="45.5" y="88.42" font-size="2.3">your breath</text></svg><!--/fig--></figure>
+  <p class="small push">Four printed parts in two materials: firm PETG, and soft TPU rubber printed right into the head. The rubber seals the joints and gives the dial its click.</p>
+</section>
+
+<!-- 4 · how it works -->
+<section class="page" id="how">
+  <span class="kicker">How it works</span>
+  <h2>Why a small hole helps</h2>
+  <p><b>SOVT</b> stands for <i>semi-occluded vocal tract</i>: your mouth is partly closed, here by a small channel.</p>
+  <p>When you sing “oo” through it, the air cannot rush out. A little pressure builds up in your mouth and pushes gently back onto your vocal folds from above.</p>
+  <figure><!--fig:how--><svg class="fig" viewBox="0 0 87 33.5" role="img" aria-label="Air pressure builds up between the trainer and the vocal folds and pushes back onto them" xmlns="http://www.w3.org/2000/svg"><path class="ink" stroke-width="0.35" stroke-linejoin="round" d="M16,9 H58 C64,9 64,16.4 68,16.4 H79" /><path class="ink" stroke-width="0.35" stroke-linejoin="round" d="M16,27 H58 C64,27 64,19.6 68,19.6 H79" /><rect class="p3" stroke-width="0.3" x="66" y="14.8" width="13" height="6.4" rx="0.6"/><rect fill="var(--paper)" x="65.8" y="17.3" width="13.4" height="1.4"/><polygon class="ink-fill" points="16,9 20.5,17.5 16,17.5"/><polygon class="ink-fill" points="16,27 20.5,18.5 16,18.5"/><path class="ink-2" stroke-width="0.35" stroke-linecap="round" d="M3,18 H13"/><polygon class="ink2-fill" points="14.2,18 12.96,18.66 12.96,17.34"/><path class="acc" stroke-width="0.45" stroke-linecap="round" d="M50,13.5 H27"/><polygon class="acc-fill" points="25.6,13.5 27.01,12.75 27.01,14.25"/><path class="acc" stroke-width="0.45" stroke-linecap="round" d="M50,18 H27"/><polygon class="acc-fill" points="25.6,18 27.01,17.25 27.01,18.75"/><path class="acc" stroke-width="0.45" stroke-linecap="round" d="M50,22.5 H27"/><polygon class="acc-fill" points="25.6,22.5 27.01,21.75 27.01,23.25"/><path class="acc" stroke-width="0.35" stroke-dasharray="1 0.9" d="M80,18 H85"/><text x="18.2" y="31.4" font-size="2.4" text-anchor="middle">vocal folds</text><text x="40" y="31.4" font-size="2.4" text-anchor="middle">mouth</text><text x="72.5" y="31.4" font-size="2.4" text-anchor="middle">trainer</text><text x="3" y="16" font-size="2.4">breath</text><text class="t-accent" x="38.5" y="6.6" font-size="2.5" text-anchor="middle">back-pressure</text><text class="t-accent" x="86" y="6.6" font-size="2.2" text-anchor="end">a little air</text></svg><!--/fig--></figure>
+  <p class="small push">The folds now work against a cushion of air instead of slapping together, and breath and tone find their balance almost by themselves.</p>
+</section>
+
+<!-- 5 · what it is good for -->
+<section class="page" id="why">
+  <span class="kicker">How it works</span>
+  <h2>What it does for you</h2>
+  <ul>
+    <li><b>Warms up</b> the voice gently before singing, speaking or a long call.</li>
+    <li><b>Cools down</b> a voice that is tired after a day of talking.</li>
+    <li><b>Less effort, more sound:</b> the folds vibrate easily and meet softly.</li>
+    <li><b>Smooths the breaks</b> between low and high voice.</li>
+    <li><b>Opens the throat</b>, so it stays wide and relaxed.</li>
+  </ul>
+  <p class="muted">Singers of every style use it, and so do actors, teachers, presenters and anyone who talks all day: everyone whose voice would like a little more ease.</p>
+  <div class="note push"><b>What it should feel like:</b> a soft buzz on the lips and in the face, cheeks relaxed, throat easy. If it ever feels like pushing, pick a bigger hole.</div>
+</section>
+
+<!-- 6 · six settings -->
+<section class="page" id="settings">
+  <span class="kicker">The dial</span>
+  <h2>The six settings</h2>
+  <p>The raised dots on the dial are the setting. <b>More dots, smaller hole, more resistance.</b></p>
+  <figure><!--fig:settings--><svg class="fig" viewBox="0 0 87 66.2" role="img" aria-label="The six settings: one to six dots, holes from 5 to 1.8 mm, resistance from almost open to very strong" xmlns="http://www.w3.org/2000/svg"><text x="1" y="2.2" font-size="1.85" letter-spacing="0.25" fill="var(--ink-3)">SETTING</text><text x="26" y="2.2" font-size="1.85" letter-spacing="0.25" fill="var(--ink-3)" text-anchor="middle">HOLE</text><text x="35" y="2.2" font-size="1.85" letter-spacing="0.25" fill="var(--ink-3)">RESISTANCE</text><line class="hair" x1="0" x2="87" y1="4.5" y2="4.5"/><text class="t-strong" x="1" y="11.2" font-size="4.6" style="font-family:var(--f-display);font-weight:500">1</text><circle class="ink-fill" cx="8.2" cy="9.6" r="0.6"/><circle class="p2" stroke-width="0.25" cx="26" cy="9.6" r="2.5"/><rect class="acc-fill" x="35" y="8.5" width="3" height="2.2" rx="1.1"/><text x="39.8" y="10.5" font-size="2.5">almost open</text><text x="26" y="13.8" font-size="1.7" text-anchor="middle" fill="var(--ink-3)">5.0 mm</text><line class="hair" x1="0" x2="87" y1="14.7" y2="14.7"/><text class="t-strong" x="1" y="21.4" font-size="4.6" style="font-family:var(--f-display);font-weight:500">2</text><circle class="ink-fill" cx="8.2" cy="19.8" r="0.6"/><circle class="ink-fill" cx="9.9" cy="19.8" r="0.6"/><circle class="p2" stroke-width="0.25" cx="26" cy="19.8" r="2"/><rect class="acc-fill" x="35" y="18.7" width="8.9" height="2.2" rx="1.1"/><text x="45.7" y="20.7" font-size="2.5">light</text><text x="26" y="24" font-size="1.7" text-anchor="middle" fill="var(--ink-3)">4.0 mm</text><line class="hair" x1="0" x2="87" y1="24.9" y2="24.9"/><text class="t-strong" x="1" y="31.6" font-size="4.6" style="font-family:var(--f-display);font-weight:500">3</text><circle class="ink-fill" cx="8.2" cy="30" r="0.6"/><circle class="ink-fill" cx="9.9" cy="30" r="0.6"/><circle class="ink-fill" cx="11.6" cy="30" r="0.6"/><circle class="p2" stroke-width="0.25" cx="26" cy="30" r="1.5"/><rect class="acc-fill" x="35" y="28.9" width="16.5" height="2.2" rx="1.1"/><text x="53.3" y="30.9" font-size="2.5">medium</text><text x="26" y="34.2" font-size="1.7" text-anchor="middle" fill="var(--ink-3)">3.0 mm</text><line class="hair" x1="0" x2="87" y1="35.1" y2="35.1"/><text class="t-strong" x="1" y="41.8" font-size="4.6" style="font-family:var(--f-display);font-weight:500">4</text><circle class="ink-fill" cx="8.2" cy="40.2" r="0.6"/><circle class="ink-fill" cx="9.9" cy="40.2" r="0.6"/><circle class="ink-fill" cx="11.6" cy="40.2" r="0.6"/><circle class="ink-fill" cx="13.3" cy="40.2" r="0.6"/><circle class="p2" stroke-width="0.25" cx="26" cy="40.2" r="1.3"/><rect class="acc-fill" x="35" y="39.1" width="20.28" height="2.2" rx="1.1"/><text x="57.08" y="41.1" font-size="2.5">firm</text><text x="26" y="44.4" font-size="1.7" text-anchor="middle" fill="var(--ink-3)">2.6 mm</text><line class="hair" x1="0" x2="87" y1="45.3" y2="45.3"/><text class="t-strong" x="1" y="52" font-size="4.6" style="font-family:var(--f-display);font-weight:500">5</text><circle class="ink-fill" cx="8.2" cy="50.4" r="0.6"/><circle class="ink-fill" cx="9.9" cy="50.4" r="0.6"/><circle class="ink-fill" cx="11.6" cy="50.4" r="0.6"/><circle class="ink-fill" cx="13.3" cy="50.4" r="0.6"/><circle class="ink-fill" cx="15" cy="50.4" r="0.6"/><circle class="p2" stroke-width="0.25" cx="26" cy="50.4" r="1.1"/><rect class="acc-fill" x="35" y="49.3" width="24.7" height="2.2" rx="1.1"/><text x="61.5" y="51.3" font-size="2.5">strong</text><text x="26" y="54.6" font-size="1.7" text-anchor="middle" fill="var(--ink-3)">2.2 mm</text><line class="hair" x1="0" x2="87" y1="55.5" y2="55.5"/><text class="t-strong" x="1" y="62.2" font-size="4.6" style="font-family:var(--f-display);font-weight:500">6</text><circle class="ink-fill" cx="8.2" cy="60.6" r="0.6"/><circle class="ink-fill" cx="9.9" cy="60.6" r="0.6"/><circle class="ink-fill" cx="11.6" cy="60.6" r="0.6"/><circle class="ink-fill" cx="13.3" cy="60.6" r="0.6"/><circle class="ink-fill" cx="15" cy="60.6" r="0.6"/><circle class="ink-fill" cx="16.7" cy="60.6" r="0.6"/><circle class="p2" stroke-width="0.25" cx="26" cy="60.6" r="0.9"/><rect class="acc-fill" x="35" y="59.5" width="30" height="2.2" rx="1.1"/><text x="66.8" y="61.5" font-size="2.5">very strong</text><text x="26" y="64.8" font-size="1.7" text-anchor="middle" fill="var(--ink-3)">1.8 mm</text><line class="hair" x1="0" x2="87" y1="65.7" y2="65.7"/></svg><!--/fig--></figure>
+  <p class="small push">The bars show how much the trainer pushes back, from almost nothing to a lot.</p>
+</section>
+
+<!-- 7 · choosing -->
+<section class="page" id="choose">
+  <span class="kicker">The dial</span>
+  <h2>Which one?</h2>
+  <p class="lead">Start with <b>2 or 3</b>.</p>
+  <p>Go one step up when the tone feels easy and you would like more support. Go back down as soon as you notice that you are pushing.</p>
+  <table>
+    <tr><td class="s">1–2</td><td>Warm-up, cool-down, a tired voice</td></tr>
+    <tr><td class="s">3–4</td><td>Everyday training</td></tr>
+    <tr><td class="s">5–6</td><td>Short rounds once you know the feeling; never force the air</td></tr>
+  </table>
+  <p class="small push">For the curious: at a calm airflow the six settings hold back roughly 0.6, 1.5, 4.7, 8.3, 16 and 36&nbsp;cm of water. Calculated, not measured; blow harder and it rises quickly.</p>
+</section>
+
+<!-- 8 · change setting -->
+<section class="page" id="change">
+  <span class="kicker">The dial</span>
+  <h2>Changing the setting</h2>
+  <div class="trio"><!--fig:trio--><div><svg class="fig" viewBox="-15 -15 30 30" role="img" aria-label="Loosen" xmlns="http://www.w3.org/2000/svg"><circle class="p1" stroke-width="0.6" cx="0" cy="0" r="8"/><line class="ink-3" stroke-width="0.5" x1="6.6" y1="0" x2="8" y2="0"/><line class="ink-3" stroke-width="0.5" x1="6.2" y1="2.26" x2="7.52" y2="2.74"/><line class="ink-3" stroke-width="0.5" x1="5.06" y1="4.24" x2="6.13" y2="5.14"/><line class="ink-3" stroke-width="0.5" x1="3.3" y1="5.72" x2="4" y2="6.93"/><line class="ink-3" stroke-width="0.5" x1="1.15" y1="6.5" x2="1.39" y2="7.88"/><line class="ink-3" stroke-width="0.5" x1="-1.15" y1="6.5" x2="-1.39" y2="7.88"/><line class="ink-3" stroke-width="0.5" x1="-3.3" y1="5.72" x2="-4" y2="6.93"/><line class="ink-3" stroke-width="0.5" x1="-5.06" y1="4.24" x2="-6.13" y2="5.14"/><line class="ink-3" stroke-width="0.5" x1="-6.2" y1="2.26" x2="-7.52" y2="2.74"/><line class="ink-3" stroke-width="0.5" x1="-6.6" y1="0" x2="-8" y2="0"/><line class="ink-3" stroke-width="0.5" x1="-6.2" y1="-2.26" x2="-7.52" y2="-2.74"/><line class="ink-3" stroke-width="0.5" x1="-5.06" y1="-4.24" x2="-6.13" y2="-5.14"/><line class="ink-3" stroke-width="0.5" x1="-3.3" y1="-5.72" x2="-4" y2="-6.93"/><line class="ink-3" stroke-width="0.5" x1="-1.15" y1="-6.5" x2="-1.39" y2="-7.88"/><line class="ink-3" stroke-width="0.5" x1="1.15" y1="-6.5" x2="1.39" y2="-7.88"/><line class="ink-3" stroke-width="0.5" x1="3.3" y1="-5.72" x2="4" y2="-6.93"/><line class="ink-3" stroke-width="0.5" x1="5.06" y1="-4.24" x2="6.13" y2="-5.14"/><line class="ink-3" stroke-width="0.5" x1="6.2" y1="-2.26" x2="7.52" y2="-2.74"/><path class="acc" stroke-width="0.9" stroke-linecap="round" d="M8.81,-7.39 A11.5,11.5 0 0 0 -11.46,-1"/><polygon class="acc-fill" points="-11.51,-0.4 -12.68,-3.17 -9.87,-2.92"/><text class="t-strong" x="0" y="2.2" font-size="6" text-anchor="middle">½</text></svg><b>Loosen</b><span>the knob half a turn, anticlockwise</span></div><div><svg class="fig" viewBox="-15 -15 30 30" role="img" aria-label="Click" xmlns="http://www.w3.org/2000/svg"><circle class="p3" stroke-width="0.6" cx="0" cy="0" r="12.5"/><circle class="p1" stroke-width="0.6" cx="0" cy="0" r="5"/><circle class="ink-fill" cx="0" cy="10" r="0.8"/><circle class="ink-fill" cx="-8.17" cy="5.77" r="0.8"/><circle class="ink-fill" cx="-9.08" cy="4.19" r="0.8"/><circle class="ink-fill" cx="-9.43" cy="-3.34" r="0.8"/><circle class="ink-fill" cx="-8.66" cy="-5" r="0.8"/><circle class="ink-fill" cx="-7.6" cy="-6.49" r="0.8"/><circle class="ink-fill" cx="-2.71" cy="-9.62" r="0.8"/><circle class="ink-fill" cx="-0.92" cy="-9.96" r="0.8"/><circle class="ink-fill" cx="0.92" cy="-9.96" r="0.8"/><circle class="ink-fill" cx="2.71" cy="-9.62" r="0.8"/><circle class="ink-fill" cx="6.29" cy="-7.77" r="0.8"/><circle class="ink-fill" cx="7.6" cy="-6.49" r="0.8"/><circle class="ink-fill" cx="8.66" cy="-5" r="0.8"/><circle class="ink-fill" cx="9.43" cy="-3.34" r="0.8"/><circle class="ink-fill" cx="9.88" cy="-1.56" r="0.8"/><circle class="ink-fill" cx="9.98" cy="0.65" r="0.8"/><circle class="ink-fill" cx="9.69" cy="2.46" r="0.8"/><circle class="ink-fill" cx="9.08" cy="4.19" r="0.8"/><circle class="ink-fill" cx="8.17" cy="5.77" r="0.8"/><circle class="ink-fill" cx="6.98" cy="7.16" r="0.8"/><circle class="ink-fill" cx="5.56" cy="8.31" r="0.8"/><rect class="acc-fill" x="-3" y="13.2" width="6" height="1.6" rx="0.8"/><path class="acc" stroke-width="0.7" stroke-linecap="round" d="M-12.38,-7.15 A14.3,14.3 0 0 1 12.38,-7.15"/><polygon class="acc-fill" points="12.68,-6.63 10.14,-8.22 12.58,-9.63"/></svg><b>Click</b><span>the dial round until your dots sit above the rubber inlay</span></div><div><svg class="fig" viewBox="-15 -15 30 30" role="img" aria-label="Tighten" xmlns="http://www.w3.org/2000/svg"><circle class="p1" stroke-width="0.6" cx="0" cy="0" r="8"/><line class="ink-3" stroke-width="0.5" x1="6.6" y1="0" x2="8" y2="0"/><line class="ink-3" stroke-width="0.5" x1="6.2" y1="2.26" x2="7.52" y2="2.74"/><line class="ink-3" stroke-width="0.5" x1="5.06" y1="4.24" x2="6.13" y2="5.14"/><line class="ink-3" stroke-width="0.5" x1="3.3" y1="5.72" x2="4" y2="6.93"/><line class="ink-3" stroke-width="0.5" x1="1.15" y1="6.5" x2="1.39" y2="7.88"/><line class="ink-3" stroke-width="0.5" x1="-1.15" y1="6.5" x2="-1.39" y2="7.88"/><line class="ink-3" stroke-width="0.5" x1="-3.3" y1="5.72" x2="-4" y2="6.93"/><line class="ink-3" stroke-width="0.5" x1="-5.06" y1="4.24" x2="-6.13" y2="5.14"/><line class="ink-3" stroke-width="0.5" x1="-6.2" y1="2.26" x2="-7.52" y2="2.74"/><line class="ink-3" stroke-width="0.5" x1="-6.6" y1="0" x2="-8" y2="0"/><line class="ink-3" stroke-width="0.5" x1="-6.2" y1="-2.26" x2="-7.52" y2="-2.74"/><line class="ink-3" stroke-width="0.5" x1="-5.06" y1="-4.24" x2="-6.13" y2="-5.14"/><line class="ink-3" stroke-width="0.5" x1="-3.3" y1="-5.72" x2="-4" y2="-6.93"/><line class="ink-3" stroke-width="0.5" x1="-1.15" y1="-6.5" x2="-1.39" y2="-7.88"/><line class="ink-3" stroke-width="0.5" x1="1.15" y1="-6.5" x2="1.39" y2="-7.88"/><line class="ink-3" stroke-width="0.5" x1="3.3" y1="-5.72" x2="4" y2="-6.93"/><line class="ink-3" stroke-width="0.5" x1="5.06" y1="-4.24" x2="6.13" y2="-5.14"/><line class="ink-3" stroke-width="0.5" x1="6.2" y1="-2.26" x2="7.52" y2="-2.74"/><path class="acc" stroke-width="0.9" stroke-linecap="round" d="M-11.46,-1 A11.5,11.5 0 0 1 8.81,-7.39"/><polygon class="acc-fill" points="9.2,-6.93 6.41,-8.06 8.57,-9.87"/></svg><b>Tighten</b><span>the knob again, finger-tight. Done.</span></div><!--/fig--></div>
+  <p class="small push">The setting in use is the one <b>above the rubber inlay</b>: that is where the air comes out. Only change it when you are not blowing.</p>
+</section>
+
+<!-- 9 · before you start -->
+<section class="page" id="start">
+  <span class="kicker">Before you start</span>
+  <h2>Holding it right</h2>
+  <ul>
+    <li>Sit or stand tall, shoulders loose.</li>
+    <li>Breathe in calmly through your nose.</li>
+    <li>Close your lips softly all the way round the mouthpiece; no air leaks at the corners.</li>
+    <li>Keep your cheeks soft, not puffed.</li>
+    <li>Use talking volume, never shouting.</li>
+  </ul>
+  <p class="small push"><b>Quick check:</b> pinch your nose while you hum. If the sound does not change, all the air is going through the trainer.</p>
+</section>
+
+<!-- 10 · exercise 1 -->
+<section class="page" id="ex1">
+  <div class="ex-head"><span class="ex-no">1</span><div><span class="kicker">Exercise</span><h2>Easy “oo”</h2></div></div>
+  <div class="contour"><!--fig:c1--><svg class="fig" viewBox="0 0 87 15" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M4,8 h10"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M20.5,7 h10"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M37,6 h10"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M53.5,7 h10"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M70,8 h10"/></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>2–3</dd></div><div><dt>Time</dt><dd>1 minute</dd></div><div><dt>Rounds</dt><dd>5</dd></div></dl>
+  <ol class="steps">
+    <li>Pick a comfortable note in the middle of your voice.</li>
+    <li>Hum “oo” through the trainer for 5 to 8 seconds, steady and calm.</li>
+    <li>Breathe in through your nose and repeat, a little higher or lower each time.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> Think of the sound starting at the lips, not in the throat.</p>
+  <p class="feel push"><b>Feel</b> an even buzz on the lips and a tone that does not wobble. This is your home base: come back to it whenever something feels hard.</p>
+</section>
+
+<!-- 11 · exercise 2 -->
+<section class="page" id="ex2">
+  <div class="ex-head"><span class="ex-no">2</span><div><span class="kicker">Exercise</span><h2>Sirens</h2></div></div>
+  <div class="contour"><!--fig:c2--><svg class="fig" viewBox="0 0 87 15" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M3,12.5 C12,12.5 14,6 20,6 C26,6 28,12.5 37,12.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M45,13 C56,13 59,2.2 66,2.2 C73,2.2 76,13 86,13"/></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>3</dd></div><div><dt>Time</dt><dd>1 minute</dd></div><div><dt>Rounds</dt><dd>5</dd></div></dl>
+  <ol class="steps">
+    <li>Glide slowly from low to high and back down, like a distant siren.</li>
+    <li>Start small, just a few notes wide, then let each siren grow.</li>
+    <li>Where the voice wants to flip or crack, slow down and glide straight through.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> Let the jaw hang loose, and try one siren as quietly as you can.</p>
+  <p class="feel push"><b>Feel</b> one smooth line from bottom to top. The trainer holds the voice together across the break.</p>
+</section>
+
+<!-- 12 · exercise 3 -->
+<section class="page" id="ex3">
+  <div class="ex-head"><span class="ex-no">3</span><div><span class="kicker">Exercise</span><h2>Slides &amp; scales</h2></div></div>
+  <div class="contour"><!--fig:c3--><svg class="fig" viewBox="0 0 87 15" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M3,12.5 C10,12.5 13,3.7 18,3.7 C23,3.7 26,12.5 33,12.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M44,12.5 H47.6 V10.3 H51.8 V8.1 H56 V5.9 H60.2 V3.7 H65 V5.9 H68.6 V8.1 H72.8 V10.3 H77 V12.5 H81.2"/></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>3–4</dd></div><div><dt>Time</dt><dd>1 minute</dd></div><div><dt>Rounds</dt><dd>4–6</dd></div></dl>
+  <ol class="steps">
+    <li>Slide up five notes and back down in one breath (do–so–do).</li>
+    <li>Now sing the same five notes one by one, “oo-oo-oo-oo-oo”, without stopping the air between them.</li>
+    <li>Start the next round one note higher.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> If a note sticks, glide up to it first, then sing it on its own.</p>
+  <p class="feel push"><b>Feel</b> the notes connected like beads on a string, with the airflow never stopping.</p>
+</section>
+
+<!-- 13 · exercise 4 -->
+<section class="page" id="ex4">
+  <div class="ex-head"><span class="ex-no">4</span><div><span class="kicker">Exercise</span><h2>Swells</h2></div></div>
+  <div class="contour"><!--fig:c4--><svg class="fig" viewBox="0 0 87 15" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc-fill" opacity="0.9" d="M4,7.5 C20,7.5 30,2.6 44,2.6 C58,2.6 68,7.5 84,7.5 C68,7.5 58,12.4 44,12.4 C30,12.4 20,7.5 4,7.5 Z"/></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>3–4</dd></div><div><dt>Time</dt><dd>1 minute</dd></div><div><dt>Rounds</dt><dd>3–5</dd></div></dl>
+  <ol class="steps">
+    <li>On one comfortable note, start very soft.</li>
+    <li>Let it grow a little louder, then return to soft, all in one breath of 6 to 8 seconds.</li>
+    <li>The note stays exactly where it is; only the volume moves.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> Keep the air flowing in the soft parts too: soft does not mean held.</p>
+  <p class="feel push"><b>Feel</b> the pitch steady while the sound swells and fades. That is control without squeezing.</p>
+</section>
+
+<!-- 14 · exercise 5 -->
+<section class="page" id="ex5">
+  <div class="ex-head"><span class="ex-no">5</span><div><span class="kicker">Exercise</span><h2>Pulses</h2></div></div>
+  <div class="contour"><!--fig:c5--><svg class="fig" viewBox="0 0 87 15" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M4,10 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M46,10 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0 q2.3,-5.5 4.6,0 m1.4,0"/></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>2–3</dd></div><div><dt>Time</dt><dd>½ minute</dd></div><div><dt>Rounds</dt><dd>3</dd></div></dl>
+  <ol class="steps">
+    <li>On one note, sing short bouncy pulses: “hoo-hoo-hoo-hoo”.</li>
+    <li>4 to 8 pulses per breath, like a quiet, friendly laugh.</li>
+    <li>Let the belly do the bouncing; the throat stays loose.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> Rest a hand on your belly to feel the bounce.</p>
+  <p class="feel push"><b>Feel</b> each pulse start from the breath, not from the throat. It wakes up the support muscles.</p>
+</section>
+
+<!-- 15 · exercise 6 -->
+<section class="page" id="ex6">
+  <div class="ex-head"><span class="ex-no">6</span><div><span class="kicker">Exercise</span><h2>Sing a song</h2></div></div>
+  <div class="contour"><!--fig:c6--><svg class="fig" viewBox="0 0 87 15" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M4,9 H9 V7 H13.48 V7 H16.84 V5 H22.44 V4.5 H26.92 V7 H32.52 V8 H37 V10 H42.08"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M46,9 H51 V7 H55.48 V7 H58.84 V5 H64.44 V4.5 H68.92 V7 H74.52 V8 H79 V10 H84.08"/></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>3–4</dd></div><div><dt>Time</dt><dd>1 minute</dd></div><div><dt>Rounds</dt><dd>1–2 songs</dd></div></dl>
+  <ol class="steps">
+    <li>Hum a simple tune through the trainer: a song you love, a children’s song, or the phrase you are practising.</li>
+    <li>Every note goes through the tube, the jumps too.</li>
+    <li>Tricky passage? Sing just that bit through the trainer a few times.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> Keep the words running in your head while you hum.</p>
+  <p class="feel push"><b>Feel</b> the hard spots of a song become easier when the trainer carries them.</p>
+</section>
+
+<!-- 16 · exercise 7 -->
+<section class="page" id="ex7">
+  <div class="ex-head"><span class="ex-no">7</span><div><span class="kicker">Exercise</span><h2>Take it out</h2></div></div>
+  <div class="contour"><!--fig:c7--><svg class="fig" viewBox="0 0 87 19" role="img" aria-label="Shape of the exercise" xmlns="http://www.w3.org/2000/svg"><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="3.5" y2="3.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="7.5" y2="7.5"/><line class="hair" stroke-dasharray="0.6 1.2" x1="0" x2="87" y1="11.5" y2="11.5"/><path class="acc" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" d="M4,9 H9 V7 H13.48 V7 H16.84 V5 H22.44 V4.5 H26.92 V7 H32.52 V8 H37 V10 H42.08"/><path class="ink" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.4 1" d="M46,9 H51 V7 H55.48 V7 H58.84 V5 H64.44 V4.5 H68.92 V7 H74.52 V8 H79 V10 H84.08"/><text x="4" y="18.2" font-size="2.3" class="t-accent">through the trainer</text><text x="46" y="18.2" font-size="2.3">without it, same feel</text></svg><!--/fig--></div>
+  <dl class="meta"><div><dt>Setting</dt><dd>as in 6</dd></div><div><dt>Time</dt><dd>1 minute</dd></div><div><dt>Rounds</dt><dd>3</dd></div></dl>
+  <ol class="steps">
+    <li>Sing a phrase through the trainer.</li>
+    <li>Take it out and sing the same phrase straight away: first on “oo”, then on “ah”, then with the words.</li>
+    <li>Go back and forth three times.</li>
+  </ol>
+  <p class="tip"><b>Tip:</b> Record yourself with and without the trainer. You will hear the difference.</p>
+  <p class="feel push"><b>Feel</b> the easy, buzzy feeling stay when the trainer is gone. That is the point of it all.</p>
+</section>
+
+<!-- 17 · routine -->
+<section class="page" id="routine">
+  <span class="kicker">Putting it together</span>
+  <h2>A five-minute routine</h2>
+  <table>
+    <tr><th>Min</th><th>Exercise</th><th>Setting</th></tr>
+    <tr><td class="n">1</td><td>Easy “oo”</td><td>2</td></tr>
+    <tr><td class="n">1</td><td>Sirens</td><td>3</td></tr>
+    <tr><td class="n">1</td><td>Slides &amp; scales</td><td>3–4</td></tr>
+    <tr><td class="n">1</td><td>Swells or pulses</td><td>3–4</td></tr>
+    <tr><td class="n">1</td><td>Sing a song, then take it out</td><td>3</td></tr>
+  </table>
+  <p><b>Cool-down</b> after singing or a long day of talking: two minutes of gentle sirens and easy “oo” on setting 1 or 2, getting softer as you go.</p>
+  <div class="note push"><b>Little and often</b> beats long and rarely: five minutes, once or twice a day.</div>
+</section>
+
+<!-- 18 · care -->
+<section class="page" id="care">
+  <span class="kicker">Care</span>
+  <h2>Cleaning</h2>
+  <ol class="steps">
+    <li>Unscrew the knob and lift off the dial. Unscrew the head from the mouthpiece.</li>
+    <li>Rinse every part in warm water with a drop of washing-up liquid. Shake out and let dry, apart.</li>
+    <li>Screw the head in until it stops softly on its rubber ring, put the dial on the post (any way round), screw the knob on, choose a setting, tighten.</li>
+  </ol>
+  <p class="small push"><b>Keep it below 60&nbsp;°C:</b> no dishwasher, no boiling water, no hot car dashboard. It is yours alone; please don’t share it.</p>
+</section>
+
+<!-- 19 · good to know -->
+<section class="page" id="care2">
+  <span class="kicker">Good to know</span>
+  <h2>Safety &amp; little fixes</h2>
+  <ul>
+    <li>There is <b>no closed position</b>. Set the dial and tighten the knob before you blow, not while.</li>
+    <li><b>Never force the air</b>, above all on 5 and 6. Dizzy or straining? Stop, breathe normally, choose a bigger hole.</li>
+    <li>A practice tool, not a medical device. <b>Hoarse for more than two or three weeks, or in pain?</b> See an ENT doctor or a voice therapist.</li>
+    <li>Small parts: keep away from young children.</li>
+  </ul>
+  <table class="push">
+    <tr><td><b>Dial won’t turn</b></td><td>Loosen the knob a full half turn.</td></tr>
+    <tr><td><b>Air leaks at the lips</b></td><td>Seal more lip round the mouthpiece.</td></tr>
+    <tr><td><b>Hissing elsewhere</b></td><td>Tighten the knob; screw the head home; look for a crumb on the rubber ring.</td></tr>
+  </table>
+</section>
+
+<!-- 20 · back cover -->
+<section class="page back" id="back">
+  <span class="kicker">At a glance</span>
+  <table>
+    <tr><th>Dots</th><th>Feels like</th><th>Use it for</th></tr>
+    <tr><td><span class="dots">●</span></td><td>almost open</td><td>cool-down</td></tr>
+    <tr><td><span class="dots">●●</span></td><td>light</td><td>warm-up</td></tr>
+    <tr><td><span class="dots">●●●</span></td><td>medium</td><td>everyday</td></tr>
+    <tr><td><span class="dots">●●●●</span></td><td>firm</td><td>everyday</td></tr>
+    <tr><td><span class="dots">●●●●●</span></td><td>strong</td><td>short rounds</td></tr>
+    <tr><td><span class="dots">●●●●●●</span></td><td>very strong</td><td>short rounds</td></tr>
+  </table>
+  <p class="small"><b>Change:</b> knob ½ turn loose · turn the dial to the click above the rubber inlay · knob finger-tight.</p>
+  <div class="push">
+    <p class="mark">Sing easy.</p>
+    <p class="small">Designed in Fusion and printed in PETG and TPU on a Bambu Lab H2C. Made by hand, 2026.</p>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
